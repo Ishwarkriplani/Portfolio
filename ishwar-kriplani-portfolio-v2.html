@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ishwar Kriplani — Senior Digital Marketing Expert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       TOKENS
+    ============================================================ */
+    :root {
+      --bg:        #ffffff;
+      --bg-2:      #f0f7ff;
+      --bg-3:      #e4effe;
+      --accent:    #2563eb;
+      --accent-2:  #1d4ed8;
+      --accent-lt: #eff6ff;
+      --accent-md: #dbeafe;
+      --text:      #0f172a;
+      --text-2:    #374151;
+      --muted:     #6b7280;
+      --border:    rgba(37,99,235,0.14);
+      --border-2:  rgba(37,99,235,0.28);
+      --white:     #ffffff;
+
+      --font-display: 'Plus Jakarta Sans', sans-serif;
+      --font-body:    'Inter', sans-serif;
+
+      --sidebar-w: 72px;
+      --radius:    10px;
+      --radius-lg: 18px;
+      --ease:      cubic-bezier(0.25,0.46,0.45,0.94);
+      --transition: 0.32s var(--ease);
+    }
+
+    /* ============================================================
+       RESET
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      overflow-x: hidden;
+      cursor: none;
+      padding-left: var(--sidebar-w);
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ============================================================
+       CUSTOM CURSOR
+    ============================================================ */
+    #c-dot {
+      position: fixed; top:0; left:0; z-index:9999;
+      width:8px; height:8px; border-radius:50%;
+      background:var(--accent); pointer-events:none;
+      transform:translate(-50%,-50%);
+    }
+    #c-ring {
+      position:fixed; top:0; left:0; z-index:9998;
+      width:32px; height:32px; border-radius:50%;
+      border:1.5px solid var(--accent); pointer-events:none;
+      transform:translate(-50%,-50%);
+      transition:width .2s,height .2s,border-color .2s,opacity .2s;
+      opacity:.4;
+    }
+    body:has(a:hover) #c-ring,
+    body:has(button:hover) #c-ring { width:46px; height:46px; border-color:var(--accent-2); opacity:.6; }
+
+    /* ============================================================
+       SCROLLBAR
+    ============================================================ */
+    ::-webkit-scrollbar { width:3px; }
+    ::-webkit-scrollbar-track { background:var(--bg-2); }
+    ::-webkit-scrollbar-thumb { background:var(--accent); border-radius:3px; }
+
+    /* ============================================================
+       LEFT SIDEBAR
+    ============================================================ */
+    #sidebar {
+      position: fixed; top:0; left:0; bottom:0; z-index:200;
+      width: var(--sidebar-w);
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center;
+      padding: 1.5rem 0;
+      transition: box-shadow var(--transition);
+    }
+    #sidebar.scrolled { box-shadow: 4px 0 24px rgba(37,99,235,0.07); }
+
+    .sb-logo {
+      font-family: var(--font-display);
+      font-size: 1.05rem; font-weight: 800;
+      color: var(--text); letter-spacing: -0.02em;
+      margin-bottom: 2.5rem;
+    }
+    .sb-logo span { color: var(--accent); }
+
+    .sb-nav { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+
+    .sb-link {
+      position: relative; width: 46px; height: 46px;
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 1.15rem;
+      transition: background var(--transition), color var(--transition);
+    }
+    .sb-link:hover, .sb-link.active {
+      background: var(--accent-lt); color: var(--accent);
+    }
+    .sb-link .sb-tip {
+      position: absolute; left: calc(100% + 10px);
+      background: var(--text); color: var(--white);
+      font-family: var(--font-body); font-size: 0.7rem; font-weight: 500;
+      padding: 0.3rem 0.65rem; border-radius: 6px; white-space: nowrap;
+      pointer-events: none; opacity: 0; transform: translateX(-4px);
+      transition: opacity .2s, transform .2s;
+    }
+    .sb-link:hover .sb-tip { opacity: 1; transform: translateX(0); }
+
+    .sb-cta {
+      margin-top: auto;
+      writing-mode: vertical-rl; transform: rotate(180deg);
+      background: var(--accent); color: var(--white) !important;
+      font-family: var(--font-display); font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 1rem 0.5rem; border-radius: 6px;
+      transition: background var(--transition) !important;
+    }
+    .sb-cta:hover { background: var(--accent-2) !important; }
+    .sb-cta .sb-tip { display: none; }
+
+    /* ============================================================
+       SHARED SECTION STYLES
+    ============================================================ */
+    section { position: relative; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 5.5rem 3rem; }
+
+    .sec-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-display); font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.6rem;
+    }
+    .sec-eyebrow::before {
+      content:''; width:18px; height:2px; background:var(--accent);
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem,4vw,3rem); font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1.1;
+      color: var(--text); margin-bottom: 0.5rem;
+    }
+    .sec-title em { font-style: normal; color: var(--accent); }
+
+    /* Reveal animation — slide from left */
+    .reveal {
+      opacity:0; transform:translateX(-28px);
+      transition: opacity .65s var(--ease), transform .65s var(--ease);
+    }
+    .reveal.visible { opacity:1; transform:none; }
+    .rd1 { transition-delay:.08s; }
+    .rd2 { transition-delay:.16s; }
+    .rd3 { transition-delay:.24s; }
+    .rd4 { transition-delay:.32s; }
+
+    /* ============================================================
+       HERO — SPLIT SCREEN
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* Left panel */
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 3.5rem 5rem 3rem;
+      background: var(--bg);
+      position: relative;
+    }
+    .hero-left::after {
+      content:''; position:absolute; right:0; top:10%; bottom:10%;
+      width:1px; background:linear-gradient(to bottom,transparent,var(--border-2),transparent);
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: var(--accent-lt); border: 1px solid var(--accent-md);
+      color: var(--accent); font-family: var(--font-display); font-size: 0.7rem; font-weight: 600;
+      padding: 0.35rem 0.9rem; border-radius: 100px;
+      margin-bottom: 1.8rem; width: fit-content;
+    }
+    .hero-badge .pulse {
+      width:6px; height:6px; border-radius:50%; background:var(--accent);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(.7)} }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem,6vw,5.5rem); font-weight: 800;
+      letter-spacing: -0.04em; line-height: 0.95;
+      color: var(--text);
+    }
+    .hero-name .stroke {
+      -webkit-text-stroke: 2px var(--accent);
+      color: transparent;
+    }
+    .hero-role {
+      display: inline-block; margin-top: 1.2rem;
+      background: var(--bg-3); color: var(--accent);
+      font-family: var(--font-display); font-size: 0.82rem; font-weight: 700;
+      padding: 0.38rem 1rem; border-radius: 100px;
+      border: 1px solid var(--border-2);
+    }
+    .hero-tagline {
+      margin-top: 1.4rem; max-width: 420px;
+      font-size: 0.98rem; color: var(--text-2); line-height: 1.75;
+    }
+    .hero-tagline strong { color: var(--text); }
+
+    .hero-btns {
+      display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2.2rem;
+    }
+    .btn-solid {
+      background: var(--accent); color: var(--white);
+      font-family: var(--font-display); font-size: 0.87rem; font-weight: 700;
+      padding: 0.78rem 1.8rem; border-radius: 100px; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .btn-solid:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(37,99,235,.35); }
+
+    .btn-outline {
+      background: transparent; color: var(--accent);
+      font-family: var(--font-display); font-size: 0.87rem; font-weight: 700;
+      padding: 0.78rem 1.8rem; border-radius: 100px;
+      border: 1.5px solid var(--border-2); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .btn-outline:hover { background: var(--accent-lt); border-color: var(--accent); }
+
+    /* Right panel — bento stats */
+    .hero-right {
+      background: var(--bg-2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(3,1fr);
+      gap: 1px;
+      position: relative; overflow: hidden;
+    }
+    /* Dot grid texture */
+    .hero-right::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background-image: radial-gradient(rgba(37,99,235,0.1) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .stat-cell {
+      background: var(--bg-2);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 1.8rem 2rem;
+      position: relative; overflow: hidden;
+      transition: background var(--transition);
+    }
+    .stat-cell:hover { background: var(--accent-lt); }
+    .stat-cell.accent-cell {
+      background: var(--accent); color: var(--white);
+    }
+    .stat-cell.accent-cell:hover { background: var(--accent-2); }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(2rem,3.5vw,3rem); font-weight: 800;
+      letter-spacing: -0.04em; line-height: 1;
+      color: var(--text);
+    }
+    .stat-cell.accent-cell .stat-num { color: var(--white); }
+    .stat-num span { color: var(--accent); }
+    .stat-cell.accent-cell .stat-num span { color: rgba(255,255,255,0.7); }
+
+    .stat-lbl {
+      font-size: 0.72rem; font-weight: 500; color: var(--muted);
+      margin-top: 0.3rem; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .stat-cell.accent-cell .stat-lbl { color: rgba(255,255,255,0.65); }
+
+    .stat-icon {
+      position: absolute; top: 1.2rem; right: 1.3rem;
+      font-size: 1.1rem; opacity: 0.3;
+    }
+
+    /* Diagonal stripe divider */
+    #hero::after {
+      content: none;
+    }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    #about { background: var(--bg); }
+
+    .about-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2.5rem;
+      display: grid;
+      grid-template-columns: auto 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+      background: var(--white);
+      box-shadow: 0 4px 32px rgba(37,99,235,0.06);
+    }
+    .about-avatar-col { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+    .about-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #60a5fa);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 1.5rem; font-weight: 800;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .avail-badge {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      background: #ecfdf5; color: #059669;
+      border: 1px solid #a7f3d0;
+      font-size: 0.65rem; font-weight: 600; padding: 0.25rem 0.6rem;
+      border-radius: 100px; white-space: nowrap;
+    }
+    .avail-dot {
+      width:5px; height:5px; border-radius:50%; background:#10b981;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    .about-name-blk { }
+    .about-name-blk h3 {
+      font-family: var(--font-display); font-size: 1.35rem; font-weight: 800;
+      letter-spacing: -0.02em; color: var(--text);
+    }
+    .about-name-blk .role-tag {
+      font-size: 0.78rem; color: var(--accent); font-weight: 600;
+      margin-top: 0.2rem;
+    }
+    .about-bio { font-size: 0.93rem; color: var(--text-2); line-height: 1.78; margin-top: 0.8rem; }
+    .about-bio strong { color: var(--text); font-weight: 600; }
+    .about-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1rem; }
+    .about-pill {
+      font-size: 0.72rem; font-weight: 600; padding: 0.28rem 0.75rem;
+      border-radius: 100px; background: var(--accent-lt);
+      color: var(--accent); border: 1px solid var(--accent-md);
+    }
+    .about-pill.gray { background: #f1f5f9; color: var(--text-2); border-color: #e2e8f0; }
+
+    .about-right-col { }
+    .about-right-col h4 {
+      font-family: var(--font-display); font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .niche-grid { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .niche-chip {
+      font-size: 0.75rem; font-weight: 500;
+      padding: 0.3rem 0.8rem; border-radius: 8px;
+      background: var(--bg-2); color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 1.5rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.82rem; color: var(--text-2);
+      transition: color var(--transition);
+    }
+    .contact-link:hover { color: var(--accent); }
+    .contact-link svg { flex-shrink: 0; color: var(--accent); }
+
+    /* ============================================================
+       SKILLS — BENTO GRID
+    ============================================================ */
+    #skills { background: var(--bg-2); }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-auto-rows: 220px;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .bento-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .bento-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 48px rgba(37,99,235,0.1);
+      border-color: var(--border-2);
+    }
+    .bento-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:3px;
+      background: var(--accent); transform:scaleX(0); transform-origin:left;
+      transition: transform var(--transition);
+    }
+    .bento-card:hover::before { transform:scaleX(1); }
+
+    /* Bento spans */
+    .b-seo   { grid-column: span 3; }
+    .b-meta  { grid-column: span 3; }
+    .b-email { grid-column: span 2; }
+    .b-cro   { grid-column: span 2; }
+    .b-gads  { grid-column: span 2; }
+    .b-link  { grid-column: span 3; }
+    .b-niche { grid-column: span 3; background: var(--accent); color:var(--white); }
+
+    .bento-card.b-niche::before { display:none; }
+    .bento-card.b-niche h3,
+    .bento-card.b-niche p { color: var(--white); }
+
+    .skill-icon-wrap {
+      width: 42px; height: 42px; border-radius: var(--radius);
+      background: var(--accent-lt); border: 1px solid var(--accent-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; margin-bottom: 0.9rem; flex-shrink: 0;
+    }
+    .bento-card.b-niche .skill-icon-wrap {
+      background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.2);
+    }
+    .bento-card h3 {
+      font-family: var(--font-display); font-size: 0.95rem; font-weight: 700;
+      color: var(--text); margin-bottom: 0.4rem;
+    }
+    .bento-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; flex: 1; }
+    .bento-card.b-niche p { color: rgba(255,255,255,0.75); }
+
+    .btags { display:flex; flex-wrap:wrap; gap:0.35rem; margin-top:0.75rem; }
+    .btag {
+      font-size: 0.65rem; padding: 0.18rem 0.55rem; border-radius: 100px;
+      background: var(--accent-lt); color: var(--accent);
+      border: 1px solid var(--accent-md);
+    }
+    .bento-card.b-niche .btag {
+      background: rgba(255,255,255,0.15); color:var(--white); border-color:rgba(255,255,255,0.25);
+    }
+
+    /* Niche card content */
+    .niche-list { margin-top: 0.5rem; }
+    .niche-list li {
+      font-size: 0.82rem; color: rgba(255,255,255,0.82);
+      display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem;
+    }
+    .niche-list li::before { content:'→'; color: rgba(255,255,255,0.5); font-size:0.75rem; }
+
+    /* ============================================================
+       PROJECTS
+    ============================================================ */
+    #projects { background: var(--bg); }
+
+    /* Featured project */
+    .project-featured {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0; border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 48px rgba(37,99,235,0.08);
+      margin-top: 2.5rem;
+    }
+    .pf-info {
+      padding: 3rem;
+      display: flex; flex-direction: column; justify-content: center;
+      background: var(--white);
+    }
+    .pf-cat {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.7rem;
+    }
+    .pf-title {
+      font-family: var(--font-display); font-size: 2.2rem; font-weight: 800;
+      letter-spacing: -0.03em; color: var(--text); margin-bottom: 0.3rem;
+    }
+    .pf-url { font-size: 0.75rem; color: var(--muted); margin-bottom: 1.2rem; }
+    .pf-desc { font-size: 0.9rem; color: var(--text-2); line-height: 1.75; margin-bottom: 1.8rem; }
+    .pf-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: var(--font-display); font-size: 0.85rem; font-weight: 700;
+      color: var(--accent); transition: gap var(--transition);
+    }
+    .pf-link:hover { gap: 0.65rem; }
+
+    .pf-metrics {
+      background: var(--bg-2);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 3rem;
+      gap: 1.5rem;
+    }
+    .pf-metric-row {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .pf-metric-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .pf-mval {
+      font-family: var(--font-display); font-size: 2.6rem; font-weight: 800;
+      letter-spacing: -0.04em; color: var(--accent); line-height: 1;
+    }
+    .pf-mlbl { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+    .pf-bar {
+      height: 4px; background: var(--accent-md); border-radius: 4px; overflow: hidden;
+      width: 120px;
+    }
+    .pf-bar-fill { height: 100%; background: var(--accent); border-radius: 4px; }
+
+    /* Thumbnail row */
+    .proj-row {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1rem; margin-top: 1rem;
+    }
+    .proj-thumb {
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 1.8rem; background: var(--white);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .proj-thumb:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 40px rgba(37,99,235,0.09);
+      border-color: var(--border-2);
+    }
+    .proj-thumb::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:2px;
+      background:var(--accent); transform:scaleX(0); transform-origin:left;
+      transition:transform var(--transition);
+    }
+    .proj-thumb:hover::before { transform:scaleX(1); }
+    .pt-cat { font-size:0.65rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:.55rem; }
+    .pt-name { font-family:var(--font-display); font-size:1.1rem; font-weight:800; color:var(--text); margin-bottom:.25rem; }
+    .pt-url { font-size:0.7rem; color:var(--muted); margin-bottom:1rem; }
+    .pt-metrics { display:flex; gap:1.2rem; margin-bottom:1rem; }
+    .pt-m { display:flex; flex-direction:column; }
+    .pt-mval { font-family:var(--font-display); font-size:1.2rem; font-weight:800; color:var(--accent); line-height:1; }
+    .pt-mlbl { font-size:0.65rem; color:var(--muted); margin-top:.15rem; }
+    .pt-link { font-size:.78rem; font-weight:600; color:var(--accent); display:inline-flex; align-items:center; gap:.3rem; transition:gap var(--transition); }
+    .pt-link:hover { gap:.5rem; }
+
+    .more-box {
+      margin-top: 1rem; padding: 1.4rem 1.8rem;
+      border: 1px dashed var(--border-2); border-radius: var(--radius-lg);
+      background: var(--accent-lt); text-align: center;
+      font-size: 0.88rem; color: var(--text-2);
+    }
+    .more-box strong { color: var(--accent); }
+
+    /* ============================================================
+       EXPERIENCE — TABBED
+    ============================================================ */
+    #experience { background: var(--bg-2); }
+
+    .exp-layout {
+      display: grid; grid-template-columns: 260px 1fr;
+      gap: 0; border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+      background: var(--white);
+      margin-top: 2.5rem;
+      box-shadow: 0 4px 32px rgba(37,99,235,0.06);
+    }
+
+    .exp-tabs {
+      border-right: 1px solid var(--border);
+      background: var(--bg-2);
+      padding: 0.5rem 0;
+    }
+    .exp-tab {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.95rem 1.4rem; cursor: pointer;
+      transition: background var(--transition);
+      position: relative;
+    }
+    .exp-tab:hover { background: var(--accent-lt); }
+    .exp-tab.active { background: var(--white); }
+    .exp-tab.active::after {
+      content:''; position:absolute; right:0; top:0; bottom:0;
+      width:3px; background:var(--accent);
+    }
+    .tab-dot {
+      width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
+      border: 2px solid var(--border-2); background: var(--bg-2);
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .exp-tab.active .tab-dot { background: var(--accent); border-color: var(--accent); }
+    .tab-co { font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: var(--text-2); }
+    .exp-tab.active .tab-co { color: var(--accent); }
+    .tab-yr { font-size: 0.68rem; color: var(--muted); margin-top: 0.1rem; }
+
+    .exp-panel { padding: 2.5rem; display: none; }
+    .exp-panel.active { display: block; }
+
+    .ep-role { font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+    .ep-meta {
+      display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+      margin-top: 0.4rem; margin-bottom: 1.5rem;
+    }
+    .ep-co { font-size: 0.78rem; font-weight: 600; padding: 0.22rem 0.7rem; border-radius: 100px; background: var(--accent-lt); color: var(--accent); border: 1px solid var(--accent-md); }
+    .ep-date { font-size: 0.72rem; color: var(--muted); }
+
+    .ep-pills { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .ep-pill {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: 100px; font-size: 0.78rem; color: var(--text-2);
+      padding: 0.32rem 0.85rem;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .ep-pill:hover { background: var(--accent-lt); border-color: var(--border-2); }
+    .ep-pill.hl { background: var(--accent-lt); border-color: var(--border-2); color: var(--accent); font-weight: 600; }
+
+    /* ============================================================
+       CERTIFICATIONS
+    ============================================================ */
+    #certifications { background: var(--bg); }
+
+    .certs-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1rem; margin-top: 2.5rem;
+    }
+    .cert-badge {
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 1.6rem 1.4rem;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      background: var(--white);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .cert-badge:hover {
+      transform: translateY(-4px); border-color: var(--border-2);
+      box-shadow: 0 10px 32px rgba(37,99,235,0.1);
+    }
+    .cert-emoji { font-size: 1.8rem; margin-bottom: 0.7rem; }
+    .cert-name { font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; color: var(--text); }
+    .cert-issuer { font-size: 0.7rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* ============================================================
+       TOOLS — CHIP CLOUD
+    ============================================================ */
+    #tools { background: var(--bg-2); }
+
+    .tools-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5rem; margin-top: 2.5rem;
+    }
+    .tool-group {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 1.6rem 1.8rem;
+    }
+    .tg-label {
+      font-family: var(--font-display); font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--accent); margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .tg-label::before { content:''; width:14px; height:2px; background:var(--accent); }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .chip-tool {
+      font-size: 0.77rem; font-weight: 500;
+      padding: 0.32rem 0.8rem; border-radius: 100px;
+      background: var(--accent-lt); color: var(--accent);
+      border: 1px solid var(--accent-md);
+      cursor: default;
+      transition: background var(--transition), color var(--transition);
+    }
+    .chip-tool:hover { background: var(--accent); color: var(--white); }
+
+    /* ============================================================
+       CONTACT — SPLIT
+    ============================================================ */
+    #contact { background: var(--bg); }
+
+    .contact-split {
+      display: grid; grid-template-columns: 1.4fr 1fr;
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 8px 48px rgba(37,99,235,0.07);
+      margin-top: 0;
+    }
+    .cs-left {
+      padding: 3.5rem;
+      background: var(--white);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .cs-tagline {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem,3.5vw,2.8rem); font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1.1;
+      color: var(--text); margin-bottom: 0.6rem;
+    }
+    .cs-tagline em { font-style: normal; color: var(--accent); }
+    .cs-sub { font-size: 0.92rem; color: var(--text-2); line-height: 1.7; max-width: 380px; margin-bottom: 2rem; }
+    .cs-btns { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+    .cs-right {
+      padding: 3.5rem 2.5rem;
+      background: var(--bg-2);
+      display: flex; flex-direction: column; gap: 0.9rem; justify-content: center;
+    }
+    .cc-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1rem 1.2rem;
+      display: flex; align-items: center; gap: 0.85rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .cc-card:hover { border-color: var(--border-2); transform: translateX(4px); }
+    .cc-icon { font-size: 1.1rem; }
+    .cc-lbl { font-size: 0.65rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; display:block; margin-bottom:0.1rem; }
+    .cc-val { font-weight: 600; font-size: 0.87rem; color: var(--text); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 0.75rem;
+      background: var(--white);
+    }
+    .ft-logo { font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: var(--text); }
+    .ft-logo span { color: var(--accent); }
+    footer p { font-size: 0.75rem; color: var(--muted); }
+
+    /* ============================================================
+       MOBILE NAVIGATION
+    ============================================================ */
+    #mob-nav {
+      display: none;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(255,255,255,0.93); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      align-items: center; justify-content: space-between;
+    }
+    .mob-logo { font-family: var(--font-display); font-size: 1rem; font-weight: 800; }
+    .mob-logo span { color: var(--accent); }
+    .mob-ham { display: flex; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .mob-ham span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: transform .3s, opacity .3s; }
+
+    #mob-drawer {
+      display: none;
+      position: fixed; top: 60px; left: 0; right: 0; z-index: 199;
+      background: var(--white); border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem 1.5rem;
+      flex-direction: column; gap: 0.25rem;
+    }
+    #mob-drawer.open { display: flex; }
+    #mob-drawer a {
+      font-family: var(--font-display); font-size: 0.9rem; font-weight: 600;
+      color: var(--text-2); padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: color var(--transition);
+    }
+    #mob-drawer a:hover { color: var(--accent); }
+    #mob-drawer a:last-child { border-bottom: none; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 900px) {
+      body { padding-left: 0; padding-top: 60px; }
+      #sidebar { display: none; }
+      #mob-nav { display: flex; }
+      #cursor-dot, #c-dot, #c-ring { display: none; }
+      body { cursor: auto; }
+
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 3rem 1.5rem; }
+      .hero-left::after { display: none; }
+      .hero-right { display: none; }
+
+      .about-card { grid-template-columns: 1fr; gap: 1.5rem; }
+      .about-avatar-col { flex-direction: row; align-items: center; }
+
+      .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; }
+      .b-seo,.b-meta,.b-email,.b-cro,.b-gads,.b-link,.b-niche { grid-column: span 1; }
+
+      .project-featured { grid-template-columns: 1fr; }
+      .proj-row { grid-template-columns: 1fr; }
+
+      .exp-layout { grid-template-columns: 1fr; }
+      .exp-tabs { border-right: none; border-bottom: 1px solid var(--border); display: flex; overflow-x: auto; }
+      .exp-tab { flex-shrink: 0; }
+      .exp-tab.active::after { top: auto; bottom: 0; left: 0; right: 0; width: auto; height: 3px; }
+
+      .certs-strip { grid-template-columns: 1fr 1fr; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .contact-split { grid-template-columns: 1fr; }
+      .cs-right { padding: 2rem 1.5rem; }
+      .cs-left { padding: 2rem 1.5rem; }
+
+      .wrap { padding: 3.5rem 1.5rem; }
+      footer { padding: 1.5rem; flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 560px) {
+      .bento { grid-template-columns: 1fr; }
+      .certs-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="c-dot"></div>
+  <div id="c-ring"></div>
+
+  <!-- ============================================================
+       SIDEBAR NAV
+  ============================================================ -->
+  <nav id="sidebar">
+    <div class="sb-logo">IK<span>.</span></div>
+    <div class="sb-nav">
+      <a href="#about" class="sb-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span class="sb-tip">About</span>
+      </a>
+      <a href="#skills" class="sb-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="7" height="7" rx="1"/><rect x="15" y="3" width="7" height="7" rx="1"/><rect x="2" y="14" width="7" height="7" rx="1"/><rect x="15" y="14" width="7" height="7" rx="1"/></svg>
+        <span class="sb-tip">Skills</span>
+      </a>
+      <a href="#projects" class="sb-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+        <span class="sb-tip">Work</span>
+      </a>
+      <a href="#experience" class="sb-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+        <span class="sb-tip">Experience</span>
+      </a>
+      <a href="#certifications" class="sb-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+        <span class="sb-tip">Certs</span>
+      </a>
+      <a href="#tools" class="sb-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        <span class="sb-tip">Tools</span>
+      </a>
+    </div>
+    <a href="mailto:kriplaniishwar.0410@gmail.com" class="sb-link sb-cta">Let's Talk</a>
+  </nav>
+
+  <!-- Mobile nav -->
+  <nav id="mob-nav">
+    <div class="mob-logo">IK<span>.</span></div>
+    <button class="mob-ham" id="mobHam" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div id="mob-drawer">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#tools">Tools</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="pulse"></span> Open to new opportunities
+      </div>
+      <h1 class="hero-name">
+        Ishwar<br /><span class="stroke">Kriplani</span>
+      </h1>
+      <span class="hero-role">Senior Digital Marketing Expert</span>
+      <p class="hero-tagline">
+        <strong>Click. Connect. Convert.</strong> — SEO, Meta Ads &amp; Email Marketing specialist for
+        B2B &amp; D2C brands in Dental, Pharma, E-commerce, SaaS &amp; Finance.
+        <br /><br />70% international · 50+ projects delivered.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-solid">
+          View Case Studies
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/ishwar-kriplani-5a3a52187/" target="_blank" class="btn-outline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="stat-cell">
+        <span class="stat-icon">⏱️</span>
+        <div class="stat-num" data-target="4" data-suffix="+">4<span>+</span></div>
+        <div class="stat-lbl">Years Experience</div>
+      </div>
+      <div class="stat-cell accent-cell">
+        <span class="stat-icon">📁</span>
+        <div class="stat-num" data-target="50" data-suffix="+">50<span>+</span></div>
+        <div class="stat-lbl">Projects Delivered</div>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-icon">📈</span>
+        <div class="stat-num" data-target="150" data-suffix="%+">150<span>%+</span></div>
+        <div class="stat-lbl">Peak Traffic Growth</div>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-icon">💰</span>
+        <div class="stat-num" data-target="10" data-prefix="$" data-suffix="K+">$10<span>K+</span></div>
+        <div class="stat-lbl">Monthly Revenue Generated</div>
+      </div>
+      <div class="stat-cell accent-cell">
+        <span class="stat-icon">🔁</span>
+        <div class="stat-num" data-target="90" data-suffix="%">90<span>%</span></div>
+        <div class="stat-lbl">Client Retention</div>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-icon">🌍</span>
+        <div class="stat-num" data-target="70" data-suffix="%">70<span>%</span></div>
+        <div class="stat-lbl">International Clients</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT
+  ============================================================ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-eyebrow reveal">About Me</div>
+      <h2 class="sec-title reveal rd1">Data-Driven. <em>Results-Obsessed.</em></h2>
+
+      <div class="about-card reveal rd2" style="margin-top:2rem;">
+        <div class="about-avatar-col">
+          <div class="about-avatar">IK</div>
+          <div class="avail-badge">
+            <span class="avail-dot"></span> Available
+          </div>
+        </div>
+
+        <div>
+          <div class="about-name-blk">
+            <h3>Ishwar Kriplani</h3>
+            <div class="role-tag">Senior Digital Marketing Expert · Remote</div>
+          </div>
+          <p class="about-bio">
+            4+ years turning organic search, paid social, and email into compounding growth engines.
+            Scaled a US e-commerce brand from <strong>$1,100 → $10,000+ monthly revenue in 8 months</strong>,
+            tripled conversions for an EdTech platform, and built a 90% client retention record across
+            <strong>50+ international projects</strong>. Worked with agencies like <strong>Dentsu (Merkle Sokrati)</strong>.
+          </p>
+          <div class="about-pills">
+            <span class="about-pill">SEO</span>
+            <span class="about-pill">Meta Ads</span>
+            <span class="about-pill">Email Marketing</span>
+            <span class="about-pill">CRO</span>
+            <span class="about-pill gray">Google Ads</span>
+            <span class="about-pill gray">Content Strategy</span>
+            <span class="about-pill gray">Analytics</span>
+          </div>
+        </div>
+
+        <div class="about-right-col">
+          <h4>Niches &amp; Markets</h4>
+          <div class="niche-grid">
+            <span class="niche-chip">🦷 Dental Clinics</span>
+            <span class="niche-chip">💊 Pharma</span>
+            <span class="niche-chip">🛒 E-commerce</span>
+            <span class="niche-chip">⚙️ SaaS</span>
+            <span class="niche-chip">💰 Finance</span>
+            <span class="niche-chip">🎓 EdTech</span>
+            <span class="niche-chip">🏢 HR Tech</span>
+            <span class="niche-chip">🌐 B2B &amp; D2C</span>
+          </div>
+          <div class="contact-links" style="margin-top:1.5rem;">
+            <a href="tel:+919795196136" class="contact-link">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.1 2.2 2 2 0 012.11 0h3a2 2 0 012 1.72c.128.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.572 2.81.7A2 2 0 0122 16.92z"/></svg>
+              +91 9795196136
+            </a>
+            <a href="mailto:kriplaniishwar.0410@gmail.com" class="contact-link">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              kriplaniishwar.0410@gmail.com
+            </a>
+            <a href="https://www.linkedin.com/in/ishwar-kriplani-5a3a52187/" target="_blank" class="contact-link">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+              linkedin.com/in/ishwar-kriplani
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SKILLS
+  ============================================================ -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-eyebrow reveal">Expertise</div>
+      <h2 class="sec-title reveal rd1">A Full-Stack <em>Marketing Toolkit</em></h2>
+
+      <div class="bento">
+
+        <div class="bento-card b-seo reveal">
+          <div class="skill-icon-wrap">🔍</div>
+          <h3>SEO</h3>
+          <p>I dig into what's actually holding a site back — slow pages, crawl issues, thin content, weak links. Fix the right things in the right order, and rankings move. Done it 50+ times.</p>
+          <div class="btags">
+            <span class="btag">Ahrefs</span><span class="btag">Semrush</span>
+            <span class="btag">GSC</span><span class="btag">SpyFu</span>
+            <span class="btag">GA4</span><span class="btag">Screaming Frog</span>
+          </div>
+        </div>
+
+        <div class="bento-card b-meta reveal rd1">
+          <div class="skill-icon-wrap">📣</div>
+          <h3>Meta Ads</h3>
+          <p>I don't just run ads — I test angles, creatives, and audiences until something clicks. Then I scale what works and cut what doesn't. Awareness, lead gen, conversion — handled end-to-end.</p>
+          <div class="btags">
+            <span class="btag">Meta Business Suite</span>
+            <span class="btag">Custom Audiences</span>
+            <span class="btag">CBO</span><span class="btag">A/B Testing</span>
+          </div>
+        </div>
+
+        <div class="bento-card b-email reveal">
+          <div class="skill-icon-wrap">📧</div>
+          <h3>Email Marketing</h3>
+          <p>Right message, right list, right time. Hit <strong>30.25% open rates</strong> &amp; <strong>2.75% CTR</strong> — not luck, just solid segmentation.</p>
+          <div class="btags">
+            <span class="btag">HubSpot</span><span class="btag">Brevo</span>
+            <span class="btag">Zoho</span>
+          </div>
+        </div>
+
+        <div class="bento-card b-cro reveal rd1">
+          <div class="skill-icon-wrap">📈</div>
+          <h3>CRO</h3>
+          <p>Traffic that doesn't convert is just a cost. I watch where people drop off and fix those leaks — heatmaps, UX audits, and copy tweaks that move the needle.</p>
+          <div class="btags">
+            <span class="btag">MS Clarity</span><span class="btag">UX Audits</span>
+          </div>
+        </div>
+
+        <div class="bento-card b-gads reveal rd2">
+          <div class="skill-icon-wrap">🎯</div>
+          <h3>Google Ads</h3>
+          <p>From setup to daily optimisation — Search, PMax, and keyword strategy tied directly to revenue, not just clicks.</p>
+          <div class="btags">
+            <span class="btag">Search</span><span class="btag">PMax</span>
+          </div>
+        </div>
+
+        <div class="bento-card b-niche reveal">
+          <div class="skill-icon-wrap">🌍</div>
+          <h3>Who I've Worked With</h3>
+          <ul class="niche-list">
+            <li>Dental practices filling chairs</li>
+            <li>Pharma brands with strict compliance</li>
+            <li>E-commerce stores in US, UK &amp; India</li>
+            <li>SaaS &amp; HR tech products</li>
+            <li>Finance, EdTech &amp; wellness brands</li>
+          </ul>
+        </div>
+
+        <div class="bento-card b-link reveal rd1">
+          <div class="skill-icon-wrap">🔗</div>
+          <h3>Content &amp; Link Building</h3>
+          <p>Links that count — earned through real outreach, not bought in bulk. Guest posts, Quora threads, Reddit conversations, infographics that get picked up. 60+ a month at my peak.</p>
+          <div class="btags">
+            <span class="btag">Guest Posting</span>
+            <span class="btag">Quora / Reddit</span>
+            <span class="btag">UTM Tracking</span>
+            <span class="btag">GMB Setup</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROJECTS
+  ============================================================ -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-eyebrow reveal">Case Studies</div>
+      <h2 class="sec-title reveal rd1">Work That <em>Moves the Needle</em></h2>
+
+      <!-- Featured -->
+      <div class="project-featured reveal rd2">
+        <div class="pf-info">
+          <div class="pf-cat">E-Commerce · US Market · Featured</div>
+          <div class="pf-title">Labeling Solutions</div>
+          <div class="pf-url">labelingsolutions.com</div>
+          <p class="pf-desc">US-based retail supply e-commerce. Full SEO audit, on-page, off-page, technical SEO, content writing, and AI search engine rankings. Scaled monthly revenue from $1,100 to $10,000+ in just 8 months.</p>
+          <a href="https://labelingsolutions.com/" target="_blank" class="pf-link">
+            Visit Project
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+        <div class="pf-metrics">
+          <div class="pf-metric-row">
+            <div>
+              <div class="pf-mval">150%+</div>
+              <div class="pf-mlbl">Organic Traffic Growth</div>
+            </div>
+            <div class="pf-bar"><div class="pf-bar-fill" style="width:85%"></div></div>
+          </div>
+          <div class="pf-metric-row">
+            <div>
+              <div class="pf-mval">40+ KWs</div>
+              <div class="pf-mlbl">Ranked Under Page 6</div>
+            </div>
+            <div class="pf-bar"><div class="pf-bar-fill" style="width:70%"></div></div>
+          </div>
+          <div class="pf-metric-row">
+            <div>
+              <div class="pf-mval">$10K+</div>
+              <div class="pf-mlbl">Monthly Revenue (from $1.1K)</div>
+            </div>
+            <div class="pf-bar"><div class="pf-bar-fill" style="width:100%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thumbnail row -->
+      <div class="proj-row" style="margin-top:1rem;">
+        <div class="proj-thumb reveal">
+          <div class="pt-cat">EdTech · Online Learning</div>
+          <div class="pt-name">Read Hebrew Now</div>
+          <div class="pt-url">readhebrewnow.com</div>
+          <div class="pt-metrics">
+            <div class="pt-m"><span class="pt-mval">65%+</span><span class="pt-mlbl">Organic Traffic</span></div>
+            <div class="pt-m"><span class="pt-mval">3X</span><span class="pt-mlbl">Conversions</span></div>
+            <div class="pt-m"><span class="pt-mval">8 mo</span><span class="pt-mlbl">Time to Results</span></div>
+          </div>
+          <a href="https://readhebrewnow.com/" target="_blank" class="pt-link">
+            Visit Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+        <div class="proj-thumb reveal rd1">
+          <div class="pt-cat">SaaS · Inventory Management</div>
+          <div class="pt-name">Apeks Solutions</div>
+          <div class="pt-url">apekssolutions.com</div>
+          <div class="pt-metrics">
+            <div class="pt-m"><span class="pt-mval">Tech SEO</span><span class="pt-mlbl">Overhaul</span></div>
+            <div class="pt-m"><span class="pt-mval">CRO</span><span class="pt-mlbl">Landing Pages</span></div>
+            <div class="pt-m"><span class="pt-mval">↑</span><span class="pt-mlbl">Lead Gen</span></div>
+          </div>
+          <a href="https://apekssolutions.com/" target="_blank" class="pt-link">
+            Visit Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+        <div class="proj-thumb reveal rd2">
+          <div class="pt-cat">HR Tech · Managed Payroll</div>
+          <div class="pt-name">Payleute</div>
+          <div class="pt-url">payleute.com</div>
+          <div class="pt-metrics">
+            <div class="pt-m"><span class="pt-mval">SEO</span><span class="pt-mlbl">Content Strategy</span></div>
+            <div class="pt-m"><span class="pt-mval">CRO</span><span class="pt-mlbl">Conv. Uplift</span></div>
+            <div class="pt-m"><span class="pt-mval">B2B</span><span class="pt-mlbl">Lead Acquisition</span></div>
+          </div>
+          <a href="https://payleute.com/" target="_blank" class="pt-link">
+            Visit Project <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="more-box reveal" style="margin-top:1rem;">
+        ✦ Also contributed to <strong>50+ projects</strong> —
+        <strong>Signyards</strong>, <strong>Pureli</strong>, <strong>Go Pure Pod</strong>,
+        <strong>DripNSip</strong>, <strong>Team Sport</strong>, <strong>Imperiums</strong>,
+        <strong>Franklin Planner</strong> &amp; many more across e-commerce, SaaS, wellness and B2B.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       EXPERIENCE
+  ============================================================ -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-eyebrow reveal">Career</div>
+      <h2 class="sec-title reveal rd1">Where I've <em>Made an Impact</em></h2>
+
+      <div class="exp-layout reveal rd2">
+        <div class="exp-tabs" id="expTabs">
+
+          <div class="exp-tab active" data-panel="p0">
+            <div class="tab-dot"></div>
+            <div>
+              <div class="tab-co">Freelance</div>
+              <div class="tab-yr">2025 – Present</div>
+            </div>
+          </div>
+          <div class="exp-tab" data-panel="p1">
+            <div class="tab-dot"></div>
+            <div>
+              <div class="tab-co">Click Whoop</div>
+              <div class="tab-yr">2024 – 2025 · 1+ yr</div>
+            </div>
+          </div>
+          <div class="exp-tab" data-panel="p2">
+            <div class="tab-dot"></div>
+            <div>
+              <div class="tab-co">The Higher Pitch</div>
+              <div class="tab-yr">2024 · 5 months</div>
+            </div>
+          </div>
+          <div class="exp-tab" data-panel="p3">
+            <div class="tab-dot"></div>
+            <div>
+              <div class="tab-co">Dentsu · Merkle</div>
+              <div class="tab-yr">2023 – 2024 · 8 months</div>
+            </div>
+          </div>
+          <div class="exp-tab" data-panel="p4">
+            <div class="tab-dot"></div>
+            <div>
+              <div class="tab-co">FirstWire Apps</div>
+              <div class="tab-yr">2022 – 2023 · 9 months</div>
+            </div>
+          </div>
+          <div class="exp-tab" data-panel="p5">
+            <div class="tab-dot"></div>
+            <div>
+              <div class="tab-co">Mastroke</div>
+              <div class="tab-yr">2020 – 2022 · 1.8 Years</div>
+            </div>
+          </div>
+          <div class="exp-tab" data-panel="p6">
+            <div class="tab-dot"></div>
+            <div>
+              <div class="tab-co">Clickretina</div>
+              <div class="tab-yr">Oct – Dec 2021</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div id="expPanels">
+
+          <div class="exp-panel active" id="p0">
+            <div class="ep-role">Senior Digital Marketing Consultant</div>
+            <div class="ep-meta">
+              <span class="ep-co">Freelance</span>
+              <span class="ep-date">2025 – Present</span>
+            </div>
+            <div class="ep-pills">
+              <span class="ep-pill hl">🌍 70% International Clients</span>
+              <span class="ep-pill hl">💡 SEO · Meta Ads · Email</span>
+              <span class="ep-pill">Dental, Pharma, E-commerce, SaaS, Finance</span>
+              <span class="ep-pill">B2B &amp; D2C Strategy</span>
+              <span class="ep-pill">AI Search Engine Rankings</span>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="p1">
+            <div class="ep-role">Senior Digital Marketing Expert</div>
+            <div class="ep-meta">
+              <span class="ep-co">Click Whoop</span>
+              <span class="ep-date">2024 – 2025 · 1+ year</span>
+            </div>
+            <div class="ep-pills">
+              <span class="ep-pill hl">📧 30.25% Email Open Rate</span>
+              <span class="ep-pill hl">📈 2.75% CTR Improvement</span>
+              <span class="ep-pill">SEO Audits &amp; On-Page Optimisation</span>
+              <span class="ep-pill">Meta Ads — Custom Audiences &amp; CBO</span>
+              <span class="ep-pill">Email Campaigns — Zoho, HubSpot, Brevo</span>
+              <span class="ep-pill">Keyword Research &amp; Competitor Analysis</span>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="p2">
+            <div class="ep-role">Assistant Manager — Digital Marketing</div>
+            <div class="ep-meta">
+              <span class="ep-co">The Higher Pitch</span>
+              <span class="ep-date">2024 · 5 months</span>
+            </div>
+            <div class="ep-pills">
+              <span class="ep-pill hl">📊 Full-Funnel Campaign Management</span>
+              <span class="ep-pill">SEO Strategy &amp; Content Planning</span>
+              <span class="ep-pill">Meta Ads — Awareness to Conversion</span>
+              <span class="ep-pill">Client Reporting &amp; Performance Analysis</span>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="p3">
+            <div class="ep-role">Senior Business Analyst</div>
+            <div class="ep-meta">
+              <span class="ep-co">Dentsu · Merkle Sokrati</span>
+              <span class="ep-date">2023 – 2024 · 8 months</span>
+            </div>
+            <div class="ep-pills">
+              <span class="ep-pill hl">🔗 19 Backlinks / Month</span>
+              <span class="ep-pill hl">👥 Led Team of 4 Interns</span>
+              <span class="ep-pill">SEO &amp; Discovery Audits</span>
+              <span class="ep-pill">CRO &amp; Technical Optimisation</span>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="p4">
+            <div class="ep-role">Digital Marketing Executive</div>
+            <div class="ep-meta">
+              <span class="ep-co">FirstWire Apps</span>
+              <span class="ep-date">2022 – 2023 · 9 months</span>
+            </div>
+            <div class="ep-pills">
+              <span class="ep-pill hl">🗂️ 6 Concurrent Projects</span>
+              <span class="ep-pill">Google Ads Management</span>
+              <span class="ep-pill">Off-Page SEO &amp; Link Building</span>
+              <span class="ep-pill">UX Audits &amp; Reporting</span>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="p5">
+            <div class="ep-role">Digital Marketing Executive</div>
+            <div class="ep-meta">
+              <span class="ep-co">Mastroke</span>
+              <span class="ep-date">2020 – 2022 · 1.8 Years</span>
+            </div>
+            <div class="ep-pills">
+              <span class="ep-pill hl">🚀 Multi-Channel Campaigns</span>
+              <span class="ep-pill">SEO On-Page &amp; Off-Page</span>
+              <span class="ep-pill">Content &amp; Social Strategy</span>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="p6">
+            <div class="ep-role">SEO Intern</div>
+            <div class="ep-meta">
+              <span class="ep-co">Clickretina</span>
+              <span class="ep-date">Oct 2021 – Dec 2021 · 3 months</span>
+            </div>
+            <div class="ep-pills">
+              <span class="ep-pill hl">🚀 850+ Backlinks Created</span>
+              <span class="ep-pill hl">📊 Page 4 → Page 1 on Google</span>
+              <span class="ep-pill">On-Page Meta Optimisation</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CERTIFICATIONS
+  ============================================================ -->
+  <section id="certifications">
+    <div class="wrap">
+      <div class="sec-eyebrow reveal">Credentials</div>
+      <h2 class="sec-title reveal rd1">Certified &amp; <em>Verified</em></h2>
+      <div class="certs-strip">
+        <div class="cert-badge reveal"><div class="cert-emoji">🎯</div><div class="cert-name">Google Ads</div><div class="cert-issuer">Digi Podium · AI-Powered</div></div>
+        <div class="cert-badge reveal rd1"><div class="cert-emoji">⚡</div><div class="cert-name">Performance Ads</div><div class="cert-issuer">Google Skill Shop</div></div>
+        <div class="cert-badge reveal rd2"><div class="cert-emoji">📱</div><div class="cert-name">Social Media Marketing</div><div class="cert-issuer">LinkedIn Learning</div></div>
+        <div class="cert-badge reveal rd3"><div class="cert-emoji">📊</div><div class="cert-name">Digital Marketing Foundations</div><div class="cert-issuer">LinkedIn Learning</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TOOLS
+  ============================================================ -->
+  <section id="tools">
+    <div class="wrap">
+      <div class="sec-eyebrow reveal">Tech Stack</div>
+      <h2 class="sec-title reveal rd1">Tools I <em>Master</em></h2>
+      <div class="tools-grid">
+        <div class="tool-group reveal">
+          <div class="tg-label">SEO &amp; Research</div>
+          <div class="chips">
+            <span class="chip-tool">Ahrefs</span>
+            <span class="chip-tool">Semrush</span>
+            <span class="chip-tool">SpyFu</span>
+            <span class="chip-tool">Google Search Console</span>
+            <span class="chip-tool">Google Analytics 4</span>
+            <span class="chip-tool">Google Keyword Planner</span>
+            <span class="chip-tool">WOO Rank</span>
+            <span class="chip-tool">Screaming Frog</span>
+          </div>
+        </div>
+        <div class="tool-group reveal rd1">
+          <div class="tg-label">Ads &amp; Paid Social</div>
+          <div class="chips">
+            <span class="chip-tool">Meta Business Suite</span>
+            <span class="chip-tool">Google Ads</span>
+            <span class="chip-tool">Custom Audiences</span>
+            <span class="chip-tool">Lookalike Audiences</span>
+            <span class="chip-tool">CBO</span>
+            <span class="chip-tool">A/B Testing</span>
+            <span class="chip-tool">Performance Max</span>
+          </div>
+        </div>
+        <div class="tool-group reveal">
+          <div class="tg-label">Email &amp; CRM</div>
+          <div class="chips">
+            <span class="chip-tool">HubSpot</span>
+            <span class="chip-tool">Zoho CRM</span>
+            <span class="chip-tool">Brevo</span>
+            <span class="chip-tool">Segmentation</span>
+            <span class="chip-tool">Drip Campaigns</span>
+            <span class="chip-tool">Promotional</span>
+            <span class="chip-tool">Newsletter</span>
+          </div>
+        </div>
+        <div class="tool-group reveal rd1">
+          <div class="tg-label">CRO &amp; Analytics</div>
+          <div class="chips">
+            <span class="chip-tool">Microsoft Clarity</span>
+            <span class="chip-tool">CRO Audits</span>
+            <span class="chip-tool">UX Analysis</span>
+            <span class="chip-tool">UTM Tracking</span>
+            <span class="chip-tool">XML Sitemaps</span>
+            <span class="chip-tool">Technical SEO</span>
+            <span class="chip-tool">GMB Setup</span>
+            <span class="chip-tool">Heatmaps</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-eyebrow reveal">Get In Touch</div>
+      <div class="contact-split reveal rd1">
+        <div class="cs-left">
+          <h2 class="cs-tagline">Let's build<br /><em>something great.</em></h2>
+          <p class="cs-sub">
+            Need an SEO overhaul, a high-converting ad campaign, or a full digital marketing strategy?
+            <strong>Click. Connect. Convert.</strong> — Let's build it together.
+          </p>
+          <div class="cs-btns">
+            <a href="mailto:kriplaniishwar.0410@gmail.com" class="btn-solid">
+              Send an Email
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/ishwar-kriplani-5a3a52187/" target="_blank" class="btn-outline">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+        <div class="cs-right">
+          <a href="tel:+919795196136" class="cc-card">
+            <span class="cc-icon">📞</span>
+            <div><span class="cc-lbl">Phone</span><span class="cc-val">+91 9795196136</span></div>
+          </a>
+          <a href="mailto:kriplaniishwar.0410@gmail.com" class="cc-card">
+            <span class="cc-icon">✉️</span>
+            <div><span class="cc-lbl">Email</span><span class="cc-val">kriplaniishwar.0410@gmail.com</span></div>
+          </a>
+          <a href="https://www.linkedin.com/in/ishwar-kriplani-5a3a52187/" target="_blank" class="cc-card">
+            <span class="cc-icon">💼</span>
+            <div><span class="cc-lbl">LinkedIn</span><span class="cc-val">ishwar-kriplani</span></div>
+          </a>
+          <div class="cc-card" style="cursor:default">
+            <span class="cc-icon">📍</span>
+            <div><span class="cc-lbl">Location</span><span class="cc-val">Remote — India 🇮🇳</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="ft-logo">IK<span>.</span></div>
+    <p>© 2025 Ishwar Kriplani · Senior Digital Marketing Expert</p>
+    <p>Remote — India</p>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* Custom Cursor */
+    const cDot = document.getElementById('c-dot');
+    const cRing = document.getElementById('c-ring');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove', e => {
+      mx=e.clientX; my=e.clientY;
+      cDot.style.left=mx+'px'; cDot.style.top=my+'px';
+    });
+    (function loop(){
+      rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+      cRing.style.left=rx+'px'; cRing.style.top=ry+'px';
+      requestAnimationFrame(loop);
+    })();
+
+    /* Sidebar scroll */
+    const sidebar = document.getElementById('sidebar');
+    window.addEventListener('scroll',()=>{
+      sidebar && (window.scrollY>80 ? sidebar.classList.add('scrolled') : sidebar.classList.remove('scrolled'));
+    });
+
+    /* Sidebar active link */
+    const secIds = ['about','skills','projects','experience','certifications','tools','contact'];
+    const sbLinks = document.querySelectorAll('.sb-link[href^="#"]');
+    window.addEventListener('scroll',()=>{
+      let cur='';
+      secIds.forEach(id=>{
+        const el=document.getElementById(id);
+        if(el && window.scrollY >= el.offsetTop-140) cur=id;
+      });
+      sbLinks.forEach(a=>{
+        a.classList.toggle('active', a.getAttribute('href')==='#'+cur);
+      });
+    });
+
+    /* Mobile menu */
+    const mobHam = document.getElementById('mobHam');
+    const mobDrawer = document.getElementById('mob-drawer');
+    mobHam.addEventListener('click',()=>{
+      mobDrawer.classList.toggle('open');
+    });
+    mobDrawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobDrawer.classList.remove('open')));
+
+    /* Scroll reveal (slide from left) */
+    const revIO = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); revIO.unobserve(e.target); } });
+    },{threshold:0.1});
+    document.querySelectorAll('.reveal').forEach(el=>revIO.observe(el));
+
+    /* Animated counters — trigger on hero entry */
+    const heroRight = document.querySelector('.hero-right');
+    if(heroRight){
+      new IntersectionObserver(entries=>{
+        if(!entries[0].isIntersecting) return;
+        document.querySelectorAll('.stat-num[data-target]').forEach(el=>{
+          const target = parseFloat(el.dataset.target);
+          const prefix = el.dataset.prefix||'';
+          const suffix = el.dataset.suffix||'';
+          let cur=0;
+          const step = target/(1600/16);
+          const t=setInterval(()=>{
+            cur+=step;
+            if(cur>=target){ cur=target; clearInterval(t); }
+            el.innerHTML=prefix+Math.floor(cur)+'<span>'+suffix+'</span>';
+          },16);
+        });
+      },{threshold:0.3}).observe(heroRight);
+    }
+
+    /* Experience tabs */
+    const tabs = document.querySelectorAll('.exp-tab');
+    const panels = document.querySelectorAll('.exp-panel');
+    tabs.forEach(tab=>{
+      tab.addEventListener('click',()=>{
+        tabs.forEach(t=>t.classList.remove('active'));
+        panels.forEach(p=>p.classList.remove('active'));
+        tab.classList.add('active');
+        const target = document.getElementById(tab.dataset.panel);
+        if(target) target.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
